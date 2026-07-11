@@ -44,6 +44,14 @@ You can click around for as long as you like — nothing leaves your machine.
 
 ## What you'll see in the demo
 
+| Search home                                                     | Results (contacts + hooks)                                                                              |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ![Chat home with example prompts](docs/screenshots/01-home.png) | ![Three scored contacts with guessed emails and research hooks](docs/screenshots/02-search-results.png) |
+
+| Marketing page (`/landing`)                      | Pricing (`/pricing`)                             |
+| ------------------------------------------------ | ------------------------------------------------ |
+| ![Landing page](docs/screenshots/05-landing.png) | ![Pricing page](docs/screenshots/06-pricing.png) |
+
 Try these searches to exercise the three seeded companies:
 
 - `Find me contacts at Linear for Product Engineer`

@@ -41,10 +41,12 @@ export async function POST(req: NextRequest) {
   // search-demo-* ID so the GET fallback can preserve the user's input.
   if (isDemoMode()) {
     const companyLower = parsed.data.company.toLowerCase();
-    const matched = DEMO_SEARCHES.find((s) =>
-      s.company.toLowerCase().includes(companyLower),
+    const matched = DEMO_SEARCHES.find(
+      (s) =>
+        s.company.toLowerCase().includes(companyLower) ||
+        companyLower.includes(s.company.toLowerCase()),
     );
-    const slug = encodeURIComponent(parsed.data.company)
+    const slug = parsed.data.company
       .replace(/[^a-zA-Z0-9-]/g, "_")
       .slice(0, 60);
     return NextResponse.json({
