@@ -9,9 +9,13 @@ const globalForPrisma = globalThis as unknown as { prisma: PrismaClient | undefi
 
 export function getPrisma(): PrismaClient {
   if (!globalForPrisma.prisma) {
-    globalForPrisma.prisma = new PrismaClient({
-      datasourceUrl: process.env.DATABASE_URL,
-    })
+    const accelerateUrl = process.env.PRISMA_ACCELERATE_URL
+    if (!accelerateUrl) {
+      throw new Error(
+        'Prisma 7 needs a driver adapter or an Accelerate URL. Set PRISMA_ACCELERATE_URL, or install @prisma/adapter-pg + pg and pass it as `adapter` here. See docs/SETUP.md.',
+      )
+    }
+    globalForPrisma.prisma = new PrismaClient({ accelerateUrl })
   }
   return globalForPrisma.prisma
 }

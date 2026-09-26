@@ -4,7 +4,7 @@ import { sourceSerif, jetbrainsMono, dmSans } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Korvo — Conversational Job Outreach Engine",
+  title: "JobReach — Conversational Job Outreach Engine",
   description:
     "Find anyone's email, research their background, and draft personalized outreach emails in seconds.",
 };

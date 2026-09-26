@@ -1,4 +1,5 @@
 import type { Job } from "bullmq";
+import type { Prisma } from "@/generated/prisma";
 import type { PipelineJobData } from "@/shared/types/jobs";
 import type {
   ContactResult,
@@ -96,7 +97,7 @@ export async function runPipeline(job: Job<PipelineJobData>): Promise<void> {
           email: guess?.email ?? null,
           emailConfidence: guess?.confidence ?? "low",
           score: score.total,
-          scoreBreakdown: score.breakdown,
+          scoreBreakdown: score.breakdown as unknown as Prisma.InputJsonValue,
           researchBackground: research?.background ?? null,
           researchAskThis: research?.askThis ?? null,
           researchMentionThis: research?.mentionThis ?? null,

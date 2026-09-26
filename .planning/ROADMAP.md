@@ -1,8 +1,8 @@
-# Roadmap: Korvo
+# Roadmap: JobReach
 
 ## Overview
 
-Korvo is built in six phases that move from infrastructure inward to product outward. Phase 1 lays the non-negotiable foundation — Next.js project, Supabase schema with RLS, Google OAuth, and Stripe — because retrofitting these correctly is painful. Phase 2 stands up the BullMQ + Redis workers on Railway, which must exist before any agent code can run. Phase 3 implements the four specialized agents and the scoring engine that are the core product. Phase 4 wires those agents into a full search UI and Kanban pipeline dashboard. Phase 5 adds the Pro-tier Gmail send capability with deliverability enforcement. Phase 6 closes out with analytics, monitoring, and legal compliance to make the product shippable.
+JobReach is built in six phases that move from infrastructure inward to product outward. Phase 1 lays the non-negotiable foundation — Next.js project, Supabase schema with RLS, Google OAuth, and Stripe — because retrofitting these correctly is painful. Phase 2 stands up the BullMQ + Redis workers on Railway, which must exist before any agent code can run. Phase 3 implements the four specialized agents and the scoring engine that are the core product. Phase 4 wires those agents into a full search UI and Kanban pipeline dashboard. Phase 5 adds the Pro-tier Gmail send capability with deliverability enforcement. Phase 6 closes out with analytics, monitoring, and legal compliance to make the product shippable.
 
 ## Phases
 
@@ -119,16 +119,16 @@ Plans:
 
 ### Phase 5: Gmail Send & Deliverability
 
-**Goal**: Pro users can send emails directly from Korvo via their own Gmail account, with warm-up ramp enforcement protecting their sender reputation
+**Goal**: Pro users can send emails directly from JobReach via their own Gmail account, with warm-up ramp enforcement protecting their sender reputation
 **Depends on**: Phase 4
 **Requirements**: SEND-01, SEND-02, SEND-03, SEND-04, SEND-05, SEND-06, SEND-07
 **Success Criteria** (what must be TRUE):
 
 1. A Free user sees copy-to-clipboard and mailto link options; a Pro user sees a "Send via Gmail" button that triggers a Gmail OAuth flow on first use
-2. A Pro user can send a draft email from Korvo; the contact automatically moves to "Contacted" in their pipeline without any manual action
+2. A Pro user can send a draft email from JobReach; the contact automatically moves to "Contacted" in their pipeline without any manual action
 3. The deliverability engine enforces the daily send limit (warm-up ramp: 5 → 10 → 20 per day), and attempting to exceed it displays a clear rate-limit message rather than silently failing
 4. Gmail refresh tokens are stored encrypted at rest; when the token limit is reached, the user sees a "Reconnect Gmail" prompt rather than an unexplained error
-5. Every email sent via Korvo includes a configurable unsubscribe footer (Australia Spam Act compliance)
+5. Every email sent via JobReach includes a configurable unsubscribe footer (Australia Spam Act compliance)
    **Plans**: 4 plans
 
 Plans:

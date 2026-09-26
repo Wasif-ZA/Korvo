@@ -1,6 +1,6 @@
-# Korvo Production Setup Guide
+# JobReach Production Setup Guide
 
-Complete setup for deploying Korvo to production on Vercel + Railway.
+Complete setup for deploying JobReach to production on Vercel + Railway.
 
 ## Prerequisites
 
@@ -36,11 +36,11 @@ Complete setup for deploying Korvo to production on Vercel + Railway.
    - Copy Publishable key → `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
 3. Create products:
    - Dashboard → Products
-   - Create "Korvo Pro" (monthly)
+   - Create "JobReach Pro" (monthly)
    - Copy price IDs → `STRIPE_PRO_MONTHLY_PRICE_ID`, `STRIPE_PRO_ANNUAL_PRICE_ID`
 4. Set webhook:
    - Developers → Webhooks
-   - Add endpoint: `https://your-domain.com/api/stripe`
+   - Add endpoint: `https://your-domain.com/api/stripe/webhooks`
    - Select events: `customer.subscription.*`, `charge.*`
    - Copy signing secret → `STRIPE_WEBHOOK_SECRET`
 
@@ -53,7 +53,7 @@ Complete setup for deploying Korvo to production on Vercel + Railway.
 3. Create OAuth 2.0 credentials:
    - Credentials → Create OAuth 2.0 Client ID
    - Application type: Web application
-   - Authorized redirect URI: `https://your-domain.com/api/gmail/callback`
+   - Authorized redirect URI: `https://your-domain.com/api/gmail/connect/callback`
    - Download JSON
 4. Get credentials:
    - Copy `client_id` → `GOOGLE_CLIENT_ID`
@@ -79,7 +79,7 @@ Complete setup for deploying Korvo to production on Vercel + Railway.
 1. Push code to GitHub
 2. Create Vercel project:
    - vercel.com/new → Import Git repo
-   - Project name: korvo
+   - Project name: jobreach
 3. Add environment variables:
    - Copy all from `.env.example` with real values
 4. Deploy:
@@ -89,7 +89,7 @@ Complete setup for deploying Korvo to production on Vercel + Railway.
 ## 6. Worker Deployment (Railway)
 
 1. Create new Railway service in same project:
-   - Add service → GitHub repo (same korvo repo)
+   - Add service → GitHub repo (same jobreach repo)
    - Set start command: `npm run start:worker`
 2. Add environment variables from Vercel
 3. Deploy
@@ -115,14 +115,18 @@ npm run db:push
 
 This creates all tables, RLS policies, and triggers.
 
-## 9. Cron Jobs (Optional, Phase 2)
+### Prisma 7 runtime client
 
-For warm-up ramp and analytics:
+Prisma 7 removed the built-in query engine connection. `lib/db/prisma.ts` needs one of:
 
-- Settings → Cron Jobs
-- Add job: `/api/cron/warm-up-ramp` (hourly)
+- `PRISMA_ACCELERATE_URL` set to a Prisma Accelerate connection string (works with the current dependencies), or
+- a driver adapter: `npm install @prisma/adapter-pg pg`, then pass `adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })` to `new PrismaClient()`.
 
-## 10. Analytics & Monitoring
+Accelerate is the supported path today. The adapter is not installed because it fails the repo's dependency gate (MIT, 25k+ stars, maintained): `@prisma/adapter-pg` ships from prisma/orm (Apache-2.0, 47,672 stars) and `pg` from brianc/node-postgres (MIT, 13,214 stars), checked 2026-09-26. Adding it needs an explicit gate exception.
+
+Without either, any real-mode API route that touches the database throws a clear error. Demo mode never reaches the database.
+
+## 9. Analytics & Monitoring
 
 1. PostHog:
    - Create account at posthog.com
@@ -130,7 +134,7 @@ For warm-up ramp and analytics:
 
 2. Sentry:
    - Create account at sentry.io
-   - Copy DSN → `SENTRY_DSN`
+   - Copy DSN → `SENTRY_DSN` (server and worker) and `NEXT_PUBLIC_SENTRY_DSN` (browser)
 
 ## Troubleshooting
 
@@ -138,7 +142,7 @@ For warm-up ramp and analytics:
 
 **Gmail API 403**: Check that you've set up OAuth consent screen (Credentials → OAuth consent screen).
 
-**Stripe webhook not firing**: Verify endpoint URL is exactly `https://your-domain.com/api/stripe` and signing secret matches.
+**Stripe webhook not firing**: Verify endpoint URL is exactly `https://your-domain.com/api/stripe/webhooks` and signing secret matches.
 
 **BullMQ jobs failing**: Check Redis connection and verify REDIS_FAMILY=6 for Railway.
 

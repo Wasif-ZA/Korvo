@@ -8,25 +8,18 @@ import { cn } from "@/lib/utils/cn";
 const TIERS = [
   {
     name: "FREE_PLAN",
-    price: "$0",
-    features: ["5 searches per month", "Basic email drafting", "Verified email detection"],
+    price: "AUD $0",
+    features: ["5 searches per month", "Basic email drafting", "Email guesses with confidence levels"],
     cta: "ACCESS_FREE",
-    href: "/#start",
+    href: "/",
   },
   {
     name: "PRO_PROTOCOL",
-    price: "$29",
-    features: ["50 searches per month", "Advanced hooks logic", "Coffee chat briefs", "Priority node access"],
+    price: "AUD $19",
+    features: ["50 searches per month", "Advanced hooks logic", "Send from your own Gmail", "Follow-up reminders"],
     cta: "UPGRADE_TO_PRO",
     href: "/pricing",
     popular: true,
-  },
-  {
-    name: "TEAMS_MATRIX",
-    price: "$79",
-    features: ["Unlimited searches", "Team dashboard access", "White-label drafts", "Bulk node processing"],
-    cta: "CONTACT_FOR_ACCESS",
-    href: "mailto:sales@korvo.ai",
   },
 ];
 
@@ -42,7 +35,7 @@ export function Pricing() {
           subtitle="QUOTA_ALLOCATION_MATRIX" 
         />
 
-        <div className="grid md:grid-cols-3 gap-6 mt-20">
+        <div className="grid md:grid-cols-2 gap-6 mt-20 max-w-4xl mx-auto">
           {TIERS.map((tier, i) => (
             <div
               key={tier.name}

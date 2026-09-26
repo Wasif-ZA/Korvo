@@ -92,7 +92,7 @@ export function NavBar() {
           href="/"
           className="text-xl font-semibold text-[#1C1C1A] hover:text-teal-600 transition-colors duration-150"
         >
-          Korvo
+          JobReach
         </Link>
 
         {/* Desktop nav */}

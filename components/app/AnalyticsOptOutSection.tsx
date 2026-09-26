@@ -28,7 +28,7 @@ export function AnalyticsOptOutSection() {
             Analytics Tracking
           </p>
           <p className="text-xs text-text-muted max-w-md">
-            We use anonymous analytics to improve Korvo. No personal data is
+            We use anonymous analytics to improve JobReach. No personal data is
             shared. See our{" "}
             <a href="/privacy" className="text-accent underline">
               Privacy Policy

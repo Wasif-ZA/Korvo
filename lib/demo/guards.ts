@@ -29,7 +29,7 @@ export function demoQueueJob(data: unknown) {
 export function demoGetUser() {
   return {
     id: "demo-user-001",
-    email: "demo@korvo.local",
+    email: "demo@example.com",
     aud: "authenticated",
     role: "authenticated",
     email_confirmed_at: new Date().toISOString(),

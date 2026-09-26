@@ -6,10 +6,26 @@ import { SectionHeader, BlueprintBadge, ConnectorLine } from "./Patterns";
 import { cn } from "@/lib/utils/cn";
 
 const STEPS = [
-  { id: "01", title: "IDENT_TARGET", desc: "Surface verified decision makers via Apollo v2.1." },
-  { id: "02", title: "ANALYZE_SIGNAL", desc: "Extract activity hooks from LinkedIn and recent blog posts." },
-  { id: "03", title: "TONE_CALIBRATE", desc: "Map recipient seniority to drafting engine parameters." },
-  { id: "04", title: "EXEC_COMPLETE", desc: "Pipeline successful. Variants ready for manual review." },
+  {
+    id: "01",
+    title: "IDENT_TARGET",
+    desc: "Find three relevant people at the company via public web search.",
+  },
+  {
+    id: "02",
+    title: "ANALYZE_SIGNAL",
+    desc: "Pull personalisation hooks from public blog posts, talks and company news.",
+  },
+  {
+    id: "03",
+    title: "TONE_CALIBRATE",
+    desc: "Map recipient seniority to drafting engine parameters.",
+  },
+  {
+    id: "04",
+    title: "EXEC_COMPLETE",
+    desc: "Pipeline successful. Variants ready for manual review.",
+  },
 ];
 
 export function DemoCard() {
@@ -23,14 +39,17 @@ export function DemoCard() {
   }, []);
 
   return (
-    <section id="how-it-works" className="relative py-32 bg-white/50 border-b border-border">
+    <section
+      id="how-it-works"
+      className="relative py-32 bg-white/50 border-b border-border"
+    >
       <ConnectorLine className="-top-10" />
-      
+
       <div className="max-w-[1200px] mx-auto px-6">
-        <SectionHeader 
-          index="02" 
-          title="From company name to verified draft" 
-          subtitle="REAL_TIME_EXECUTION_SEQUENCE" 
+        <SectionHeader
+          index="02"
+          title="From company name to verified draft"
+          subtitle="REAL_TIME_EXECUTION_SEQUENCE"
         />
 
         <div className="w-full max-w-[1040px] mx-auto border border-text-primary/10 bg-white shadow-2xl overflow-hidden reveal active">
@@ -43,10 +62,15 @@ export function DemoCard() {
             </div>
             <div className="flex gap-4">
               {["PIPELINE_OUTPUT", "PAYLOAD_STABLE"].map((tab, i) => (
-                <div key={tab} className={cn(
-                  "px-3 py-1 font-mono text-[9px] font-bold tracking-widest",
-                  i === 0 ? "bg-accent text-white" : "text-text-muted border border-border"
-                )}>
+                <div
+                  key={tab}
+                  className={cn(
+                    "px-3 py-1 font-mono text-[9px] font-bold tracking-widest",
+                    i === 0
+                      ? "bg-accent text-white"
+                      : "text-text-muted border border-border",
+                  )}
+                >
                   {tab}
                 </div>
               ))}
@@ -63,7 +87,7 @@ export function DemoCard() {
                     key={step.id}
                     className={cn(
                       "flex gap-8 transition-all duration-500",
-                      idx < activeStep ? "opacity-100" : "opacity-20 grayscale"
+                      idx < activeStep ? "opacity-100" : "opacity-20 grayscale",
                     )}
                   >
                     <div className="font-mono text-[10px] font-bold text-accent pt-1">
@@ -80,7 +104,7 @@ export function DemoCard() {
                   </div>
                 ))}
               </div>
-              
+
               {/* Inner sidebar labels to fill space */}
               <div className="absolute bottom-4 left-10 text-[8px] font-mono text-text-muted opacity-30 uppercase tracking-[0.4em]">
                 INTERNAL_PROCESS_MONITOR_ACTIVE
@@ -92,7 +116,9 @@ export function DemoCard() {
               <div className="flex justify-between items-center mb-10">
                 <div className="flex items-center gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-                  <span className="text-[10px] font-mono font-bold text-text-light/50 uppercase tracking-[0.2em]">STRUCTURED_LOG</span>
+                  <span className="text-[10px] font-mono font-bold text-text-light/50 uppercase tracking-[0.2em]">
+                    STRUCTURED_LOG
+                  </span>
                 </div>
                 <button className="flex items-center gap-2 text-[9px] font-mono text-text-light hover:text-white border border-white/10 px-2 py-1 rounded">
                   <Copy className="w-3 h-3" /> COPY_REF
@@ -102,27 +128,45 @@ export function DemoCard() {
               <div className="font-mono text-[13px] leading-relaxed text-[#93C5FD] space-y-4">
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">01</span>
-                  <span>{'{'}</span>
+                  <span>{"{"}</span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">02</span>
-                  <span className="pl-4">&quot;target&quot;: <span className="text-[#86EFAC]">&quot;sarah.chen@canva.com&quot;</span>,</span>
+                  <span className="pl-4">
+                    &quot;target&quot;:{" "}
+                    <span className="text-[#86EFAC]">
+                      &quot;sarah.chen@canva.com&quot;
+                    </span>
+                    ,
+                  </span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">03</span>
-                  <span className="pl-4">&quot;hook_source&quot;: <span className="text-[#86EFAC]">&quot;config_2025_talk&quot;</span>,</span>
+                  <span className="pl-4">
+                    &quot;hook_source&quot;:{" "}
+                    <span className="text-[#86EFAC]">
+                      &quot;config_2025_talk&quot;
+                    </span>
+                    ,
+                  </span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">04</span>
-                  <span className="pl-4">&quot;resonance_index&quot;: <span className="text-accent">0.982</span>,</span>
+                  <span className="pl-4">
+                    &quot;resonance_index&quot;:{" "}
+                    <span className="text-accent">0.982</span>,
+                  </span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">05</span>
-                  <span className="pl-4">&quot;engine_status&quot;: <span className="text-[#86EFAC]">&quot;verified&quot;</span></span>
+                  <span className="pl-4">
+                    &quot;engine_status&quot;:{" "}
+                    <span className="text-[#86EFAC]">&quot;verified&quot;</span>
+                  </span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">06</span>
-                  <span>{'}'}</span>
+                  <span>{"}"}</span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-text-light/30 select-none">07</span>
@@ -134,7 +178,13 @@ export function DemoCard() {
               <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                 <svg width="60" height="60" viewBox="0 0 60 60">
                   <rect x="0" y="0" width="60" height="1" fill="currentColor" />
-                  <rect x="59" y="0" width="1" height="60" fill="currentColor" />
+                  <rect
+                    x="59"
+                    y="0"
+                    width="1"
+                    height="60"
+                    fill="currentColor"
+                  />
                 </svg>
               </div>
             </div>

@@ -25,8 +25,8 @@ export function HeroPrompt({ onSelectExample }: HeroPromptProps) {
         Find your next connection
       </h1>
       <p className="text-[14px] text-text-muted max-w-md mb-10 leading-relaxed">
-        Tell Korvo which company and role you&apos;re targeting. We&apos;ll find
-        the right people and draft personalized emails.
+        Tell JobReach which company and role you&apos;re targeting. We&apos;ll
+        find the right people and draft personalized emails.
       </p>
 
       {/* Example prompts */}

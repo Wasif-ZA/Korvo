@@ -10,20 +10,20 @@ const FEATURES = [
     index: "01",
     title: "Discovery Node",
     desc: "We look past general HR to find the exact hiring manager or team lead for your target role.",
-    detail: "apollo.v2 + custom_scrapers",
+    detail: "claude_web_search + firecrawl",
     icon: <Search className="w-5 h-5" />,
   },
   {
     index: "02",
     title: "Semantic Analysis",
-    desc: "Analyze recent blog posts, conference talks, and LinkedIn activity to find genuine connection points.",
-    detail: "claude-3-5-sonnet_extraction",
+    desc: "Analyze recent blog posts, conference talks, and company news to find genuine connection points. No LinkedIn scraping.",
+    detail: "claude-haiku-4-5_extraction",
     icon: <Brain className="w-5 h-5" />,
   },
   {
     index: "03",
     title: "Drafting Logic",
-    desc: "Not AI-slop. We draft three distinct versions of each email, ranging from casual to professional.",
+    desc: "Not AI-slop. Each contact gets a draft whose tone follows their response score, from direct to value-driven.",
     detail: "tone_calibrator_v1.2",
     icon: <PenTool className="w-5 h-5" />,
   },
@@ -33,12 +33,15 @@ export function FeaturesGrid() {
   useReveal();
 
   return (
-    <section id="capabilities" className="relative py-32 border-b border-border bg-bg-page/20">
+    <section
+      id="capabilities"
+      className="relative py-32 border-b border-border bg-bg-page/20"
+    >
       <div className="max-w-[1200px] mx-auto px-6">
-        <SectionHeader 
-          index="03" 
-          title="The capabilities of the outreach engine" 
-          subtitle="CORE_SYSTEM_CAPABILITIES" 
+        <SectionHeader
+          index="03"
+          title="The capabilities of the outreach engine"
+          subtitle="CORE_SYSTEM_CAPABILITIES"
         />
 
         <div className="grid md:grid-cols-3 gap-1 relative border border-border bg-border shadow-sm">
@@ -56,11 +59,11 @@ export function FeaturesGrid() {
               <div className="w-10 h-10 rounded bg-accent/5 border border-accent/10 flex items-center justify-center text-accent mb-10 group-hover:scale-110 transition-transform">
                 {feature.icon}
               </div>
-              
+
               <h3 className="text-[18px] font-mono font-bold text-text-primary uppercase tracking-tight mb-6">
                 {feature.title}
               </h3>
-              
+
               <p className="text-[14px] text-text-secondary leading-relaxed font-sans opacity-80 mb-12">
                 {feature.desc}
               </p>

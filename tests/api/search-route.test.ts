@@ -80,7 +80,7 @@ describe("/api/search POST", () => {
     expect(data.jobId).toBe("mock-job-id");
   });
 
-  it("creates guest search and returns searchId without jobId", async () => {
+  it("creates guest search and enqueues the pipeline", async () => {
     mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
     mockCheckGuestIpLimit.mockResolvedValue({
       allowed: true,
@@ -93,7 +93,7 @@ describe("/api/search POST", () => {
       {
         company: "Canva",
         role: "Product Designer",
-        guestSessionId: "guest-abc",
+        guestSessionId: "550e8400-e29b-41d4-a716-446655440000",
       },
       "203.0.113.9",
     );
@@ -103,8 +103,20 @@ describe("/api/search POST", () => {
     expect(res.status).toBe(200);
     expect(data.limitReached).toBe(false);
     expect(data.searchId).toBe("search-123");
-    // Guest path does not enqueue in Phase 2
-    expect(mockPipelineAdd).not.toHaveBeenCalled();
+    expect(mockPipelineAdd).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects a non-UUID guest session id", async () => {
+    const req = makeRequest({
+      company: "Canva",
+      role: "Product Designer",
+      guestSessionId: "browser-session",
+    });
+
+    const res = await POST(req);
+
+    expect(res.status).toBe(400);
+    expect(mockSearchCreate).not.toHaveBeenCalled();
   });
 
   it("blocks concurrent search for authenticated user (D-08)", async () => {

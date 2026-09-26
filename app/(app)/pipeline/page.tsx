@@ -74,8 +74,9 @@ export default function DashboardPage() {
   );
 
   const { data: statsData, isLoading: statsLoading } = useSWR<
-    ApiResponse<StatData[]>
+    ApiResponse<StatData[]> & { plan?: string }
   >("/api/dashboard/stats", fetcher);
+  const isPro = statsData?.plan === "pro";
 
   const {
     data: contactsData,
@@ -104,7 +105,7 @@ export default function DashboardPage() {
     );
 
     try {
-      const res = await fetch(`/api/contacts/${id}`, {
+      const res = await fetch(`/api/contacts/${id}/stage`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ stage: newStage }),
@@ -204,11 +205,15 @@ export default function DashboardPage() {
                   <EmailDraft
                     draft={selectedContact.draft}
                     email={selectedContact.email}
+                    contactId={selectedContact.id}
+                    company={selectedContact.company}
+                    isPro={isPro}
                     onClose={() => setSelectedContactId(null)}
                     onRegenerate={() =>
                       handleRegenerate(selectedContact.draft!.id)
                     }
                     onSave={() => mutateContacts()}
+                    onStageMoved={handleContactMove}
                   />
                 </div>
               </section>

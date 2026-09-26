@@ -11,7 +11,11 @@ interface SearchFormProps {
   creditsRemaining: number;
 }
 
-export function SearchForm({ onStart, isLoading, creditsRemaining }: SearchFormProps) {
+export function SearchForm({
+  onStart,
+  isLoading,
+  creditsRemaining,
+}: SearchFormProps) {
   const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
 
@@ -28,14 +32,16 @@ export function SearchForm({ onStart, isLoading, creditsRemaining }: SearchFormP
           Start a <span className="italic-accent">new search</span>
         </h1>
         <p className="text-text-body">
-          Enter a company name and target role. Korvo handles the rest.
+          Enter a company name and target role. JobReach handles the rest.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label className="text-xs font-mono font-bold text-text-muted uppercase tracking-widest">Company</label>
+            <label className="text-xs font-mono font-bold text-text-muted uppercase tracking-widest">
+              Company
+            </label>
             <Input
               placeholder="e.g. Canva"
               value={company}
@@ -45,7 +51,9 @@ export function SearchForm({ onStart, isLoading, creditsRemaining }: SearchFormP
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-mono font-bold text-text-muted uppercase tracking-widest">Target Role</label>
+            <label className="text-xs font-mono font-bold text-text-muted uppercase tracking-widest">
+              Target Role
+            </label>
             <Input
               placeholder="e.g. Junior SWE"
               value={role}
@@ -59,9 +67,10 @@ export function SearchForm({ onStart, isLoading, creditsRemaining }: SearchFormP
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-2">
           <p className="text-sm text-text-muted flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Using <span className="font-bold text-text-primary">1 credit</span> of your monthly allowance ({creditsRemaining} remaining)
+            Using <span className="font-bold text-text-primary">1 credit</span>{" "}
+            of your monthly allowance ({creditsRemaining} remaining)
           </p>
-          
+
           <Button
             type="submit"
             variant="primary"

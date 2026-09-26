@@ -24,7 +24,7 @@ async function scrapeCompanyRaw(
   const client = getFirecrawlClient();
   if (!client) throw new Error("Firecrawl not configured");
 
-  const result = await client.crawlUrl(`https://${domain}`, {
+  const result = await client.crawl(`https://${domain}`, {
     limit: MAX_PAGES,
     includePaths: ["/about*", "/careers*", "/blog*", "/team*", "/jobs*"],
     excludePaths: ["/login*", "/signup*", "/privacy*", "/terms*"],
@@ -51,13 +51,11 @@ export async function getCompanyEnrichment(
       cachedAt: { gte: new Date(Date.now() - THIRTY_DAYS_MS) },
     },
   });
-  if (cached) return cached.data as CompanyEnrichmentData;
+  if (cached) return cached.data as unknown as CompanyEnrichmentData;
 
   // 2. Scrape via Firecrawl with circuit breaker
   try {
-    const enrichment = (await firecrawlBreaker.fire(
-      domain,
-    )) as CompanyEnrichmentData;
+    const enrichment = await firecrawlBreaker.fire(domain);
 
     // 3. Cache result
     await prisma.companyEnrichment.upsert({

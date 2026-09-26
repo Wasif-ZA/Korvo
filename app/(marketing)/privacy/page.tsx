@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Korvo",
+  title: "Privacy Policy — JobReach",
 };
 
 export default function PrivacyPage() {
@@ -14,10 +14,10 @@ export default function PrivacyPage() {
       <div className="prose prose-slate max-w-none text-text-body space-y-6">
         <p>
           We wrote this in plain English because you are probably a uni student
-          or career changer, not a lawyer. This policy explains what data Korvo
-          collects, why we collect it, and how we protect it. Korvo is governed
-          by the Australian Privacy Act 1988 and the Australian Privacy
-          Principles (APPs).
+          or career changer, not a lawyer. This policy explains what data
+          JobReach collects, why we collect it, and how we protect it. JobReach
+          is governed by the Australian Privacy Act 1988 and the Australian
+          Privacy Principles (APPs).
         </p>
 
         <h2 className="text-xl font-bold text-text-primary pt-4">
@@ -182,12 +182,12 @@ export default function PrivacyPage() {
           </li>
           <li>
             To request a full export of your data or deletion of your account,
-            email us at{" "}
+            open an issue on{" "}
             <a
-              href="mailto:privacy@korvo.app"
+              href="https://github.com/Wasif-ZA/Korvo/issues"
               className="text-accent hover:underline"
             >
-              privacy@korvo.app
+              GitHub Issues
             </a>
             .
           </li>
@@ -200,7 +200,7 @@ export default function PrivacyPage() {
         <h2 className="text-xl font-bold text-text-primary pt-4">
           7. Third-Party Services
         </h2>
-        <p>We use the following third-party services to provide Korvo:</p>
+        <p>We use the following third-party services to provide JobReach:</p>
         <ul className="list-disc pl-6 space-y-2">
           <li>
             <strong>Supabase</strong> — database and authentication. Your data
@@ -254,18 +254,18 @@ export default function PrivacyPage() {
         </h2>
         <p>
           We will notify registered users by email of any material changes to
-          this Privacy Policy before they take effect. Continued use of Korvo
+          this Privacy Policy before they take effect. Continued use of JobReach
           after changes are notified constitutes acceptance of the updated
           policy.
         </p>
 
         <p className="text-text-muted text-sm pt-4">
-          Questions? Email us at{" "}
+          Questions? Open an issue on{" "}
           <a
-            href="mailto:privacy@korvo.app"
+            href="https://github.com/Wasif-ZA/Korvo/issues"
             className="text-accent hover:underline"
           >
-            privacy@korvo.app
+            GitHub Issues
           </a>
         </p>
       </div>

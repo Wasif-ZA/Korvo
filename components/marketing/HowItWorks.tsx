@@ -6,17 +6,17 @@ const STEPS = [
   {
     icon: <Search className="w-6 h-6 text-accent" />,
     title: "Find the right people",
-    desc: "Apollo enrichment, role/seniority filtering, and verified email pattern detection.",
+    desc: "Public web search, role/seniority filtering, and email pattern guessing with a confidence level.",
   },
   {
     icon: <Brain className="w-6 h-6 text-accent" />,
     title: "Research & personalize",
-    desc: "Scrapes LinkedIn activity, blog posts, and company news for genuine personalization hooks.",
+    desc: "Reads public blog posts, talks, and company news for genuine personalization hooks. No LinkedIn scraping.",
   },
   {
     icon: <Mail className="w-6 h-6 text-accent" />,
     title: "Draft & review",
-    desc: "Claude generates 3 distinct drafts. You review, edit, and send. Nothing is automated.",
+    desc: "Claude drafts one email per contact. You review, edit, and send. Nothing is automated.",
   },
 ];
 
@@ -48,9 +48,7 @@ export function HowItWorks() {
               <h3 className="text-xl font-semibold text-text-primary mb-3">
                 {step.title}
               </h3>
-              <p className="text-text-secondary leading-relaxed">
-                {step.desc}
-              </p>
+              <p className="text-text-secondary leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </div>

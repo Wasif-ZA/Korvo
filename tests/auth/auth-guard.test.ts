@@ -30,7 +30,7 @@ describe('proxy auth guard behavior', () => {
   })
 
   describe('protected routes (/settings, /dashboard) — unauthenticated', () => {
-    it('redirects to / when user is null and path is /settings', async () => {
+    it('redirects to /login when user is null and path is /settings', async () => {
       mockUserResult = { user: null }
       const { proxy } = await import('@/proxy')
 
@@ -38,10 +38,10 @@ describe('proxy auth guard behavior', () => {
       const response = await proxy(request)
 
       expect(response.status).toBe(307)
-      expect(response.headers.get('location')).toBe('http://localhost:3000/')
+      expect(response.headers.get('location')).toBe('http://localhost:3000/login')
     })
 
-    it('redirects to / when user is null and path is /dashboard', async () => {
+    it('redirects to /login when user is null and path is /dashboard', async () => {
       mockUserResult = { user: null }
       const { proxy } = await import('@/proxy')
 
@@ -49,10 +49,10 @@ describe('proxy auth guard behavior', () => {
       const response = await proxy(request)
 
       expect(response.status).toBe(307)
-      expect(response.headers.get('location')).toBe('http://localhost:3000/')
+      expect(response.headers.get('location')).toBe('http://localhost:3000/login')
     })
 
-    it('redirects to / for nested protected paths like /settings/profile', async () => {
+    it('redirects to /login for nested protected paths like /settings/profile', async () => {
       mockUserResult = { user: null }
       const { proxy } = await import('@/proxy')
 
@@ -60,7 +60,7 @@ describe('proxy auth guard behavior', () => {
       const response = await proxy(request)
 
       expect(response.status).toBe(307)
-      expect(response.headers.get('location')).toBe('http://localhost:3000/')
+      expect(response.headers.get('location')).toBe('http://localhost:3000/login')
     })
   })
 

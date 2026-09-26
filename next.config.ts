@@ -7,7 +7,7 @@ const withBundleAnalyzer = createBundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  turbopack: { root: __dirname },
 };
 
 export default withSentryConfig(withBundleAnalyzer(nextConfig), {

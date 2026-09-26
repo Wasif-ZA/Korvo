@@ -45,7 +45,7 @@ describe('Guest Session Utilities', () => {
     it('first call generates a UUID and stores it in localStorage', () => {
       const id = getOrCreateGuestSessionId()
       expect(id).toBe(mockUUID)
-      expect(localStorageMock.getItem('guestSessionId')).toBe(mockUUID)
+      expect(localStorageMock.getItem('jobreach_guest_session')).toBe(mockUUID)
     })
 
     it('second call returns the same UUID from localStorage', () => {

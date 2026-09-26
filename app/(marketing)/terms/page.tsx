@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Korvo",
+  title: "Terms of Service — JobReach",
 };
 
 export default function TermsPage() {
@@ -13,7 +13,7 @@ export default function TermsPage() {
       <p className="text-text-muted text-sm mb-8">Last updated: April 2026</p>
       <div className="prose prose-slate max-w-none text-text-body space-y-6">
         <p>
-          Please read these Terms of Service carefully before using Korvo. By
+          Please read these Terms of Service carefully before using JobReach. By
           creating an account or using our service, you agree to be bound by
           these terms.
         </p>
@@ -22,10 +22,10 @@ export default function TermsPage() {
           1. Acceptance of Terms
         </h2>
         <p>
-          By accessing or using Korvo (&quot;the Service&quot;), you confirm
+          By accessing or using JobReach (&quot;the Service&quot;), you confirm
           that you are at least 18 years of age, or that you have parental or
-          guardian consent to use the Service. If you are using Korvo on behalf
-          of an organisation, you confirm you have authority to bind that
+          guardian consent to use the Service. If you are using JobReach on
+          behalf of an organisation, you confirm you have authority to bind that
           organisation to these terms.
         </p>
 
@@ -33,7 +33,7 @@ export default function TermsPage() {
           2. Description of Service
         </h2>
         <p>
-          Korvo is an AI-powered job outreach tool. It helps you identify
+          JobReach is an AI-powered job outreach tool. It helps you identify
           professional contacts at companies, research personalisation hooks,
           and draft cold outreach emails for networking and job search purposes.
         </p>
@@ -50,8 +50,8 @@ export default function TermsPage() {
             publicly visible patterns.
           </li>
           <li>
-            Korvo is a drafting tool — you are always responsible for reviewing
-            content before sending.
+            JobReach is a drafting tool — you are always responsible for
+            reviewing content before sending.
           </li>
         </ul>
 
@@ -69,12 +69,12 @@ export default function TermsPage() {
           </li>
           <li>Do not share your login credentials or API keys with anyone.</li>
           <li>
-            Notify us immediately at{" "}
+            Notify us immediately on{" "}
             <a
-              href="mailto:support@korvo.app"
+              href="https://github.com/Wasif-ZA/Korvo/issues"
               className="text-accent hover:underline"
             >
-              support@korvo.app
+              GitHub Issues
             </a>{" "}
             if you suspect unauthorised access to your account.
           </li>
@@ -83,14 +83,14 @@ export default function TermsPage() {
         <h2 className="text-xl font-bold text-text-primary pt-4">
           4. Prohibited Conduct
         </h2>
-        <p>You must not use Korvo to:</p>
+        <p>You must not use JobReach to:</p>
         <ul className="list-disc pl-6 space-y-2">
           <li>
             <strong>Spam</strong> — send unsolicited bulk email or use
-            Korvo-generated drafts for mass outreach campaigns.
+            JobReach-generated drafts for mass outreach campaigns.
           </li>
           <li>
-            <strong>Misuse the Service</strong> — use Korvo for any purpose
+            <strong>Misuse the Service</strong> — use JobReach for any purpose
             other than professional networking and legitimate job search
             activities.
           </li>
@@ -109,7 +109,7 @@ export default function TermsPage() {
           </li>
           <li>
             <strong>Harm third parties</strong> — harass, threaten, or abuse the
-            contacts found through Korvo.
+            contacts found through JobReach.
           </li>
           <li>
             <strong>Circumvent security</strong> — attempt to bypass rate
@@ -125,11 +125,11 @@ export default function TermsPage() {
         <ul className="list-disc pl-6 space-y-2">
           <li>
             You are solely responsible for all emails sent through or with
-            assistance from Korvo.
+            assistance from JobReach.
           </li>
           <li>
-            Korvo provides drafting tools — you make the decision to send each
-            email. We never auto-send on your behalf.
+            JobReach provides drafting tools — you make the decision to send
+            each email. We never auto-send on your behalf.
           </li>
           <li>
             Human-in-the-loop: every email requires your explicit action to
@@ -140,7 +140,7 @@ export default function TermsPage() {
             regarding unsolicited commercial email.
           </li>
           <li>
-            Korvo is not responsible for the content of emails once you have
+            JobReach is not responsible for the content of emails once you have
             sent them or for any consequences of your outreach.
           </li>
         </ul>
@@ -158,7 +158,7 @@ export default function TermsPage() {
             review and personalise them before sending.
           </li>
           <li>
-            We do not guarantee uptime. Korvo is provided on a best-effort
+            We do not guarantee uptime. JobReach is provided on a best-effort
             basis. Planned maintenance will be announced where practicable.
           </li>
           <li>
@@ -198,16 +198,16 @@ export default function TermsPage() {
         </h2>
         <ul className="list-disc pl-6 space-y-2">
           <li>
-            The Korvo brand, logo, codebase, and design are owned by Korvo and
-            protected by copyright and trademark law.
+            The JobReach brand, logo, codebase, and design are owned by JobReach
+            and protected by copyright and trademark law.
           </li>
           <li>
-            The email drafts you create using Korvo are yours — we claim no
+            The email drafts you create using JobReach are yours — we claim no
             ownership over them.
           </li>
           <li>
-            You grant Korvo a limited licence to store and process your search
-            queries and contact data solely to provide the Service.
+            You grant JobReach a limited licence to store and process your
+            search queries and contact data solely to provide the Service.
           </li>
         </ul>
 
@@ -245,19 +245,19 @@ export default function TermsPage() {
           11. Contact
         </h2>
         <p>
-          For legal enquiries, contact us at{" "}
+          For legal enquiries, contact us on{" "}
           <a
-            href="mailto:legal@korvo.app"
+            href="https://github.com/Wasif-ZA/Korvo/issues"
             className="text-accent hover:underline"
           >
-            legal@korvo.app
+            GitHub Issues
           </a>
-          . For general support, contact us at{" "}
+          . For general support, contact us on{" "}
           <a
-            href="mailto:support@korvo.app"
+            href="https://github.com/Wasif-ZA/Korvo/issues"
             className="text-accent hover:underline"
           >
-            support@korvo.app
+            GitHub Issues
           </a>
           .
         </p>

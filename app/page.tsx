@@ -20,6 +20,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { User } from "@supabase/supabase-js";
 import { toast } from "react-hot-toast";
 import { track } from "@/lib/analytics/track";
+import { clearGuestSessionId, getOrCreateGuestSessionId } from "@/lib/guest";
 
 // Message Types
 export type MessageType =
@@ -62,23 +63,21 @@ function ChatContent() {
       // Demo mode: synthesize an authenticated user so the AuthGate never appears
       setUser({
         id: "demo-user-001",
-        email: "demo@korvo.local",
+        email: "demo@example.com",
       } as User);
     } else {
       supabase.auth.getUser().then(({ data: { user } }) => {
         setUser(user);
         if (user) {
           // Fallback guest adoption (AUTH-04) — server-side adoption may have been skipped
-          const guestSession = localStorage.getItem("korvo_guest_session");
-          if (guestSession) {
-            fetch("/api/guest/adopt", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ guestSessionId: guestSession }),
-            }).then(() => {
-              localStorage.removeItem("korvo_guest_session");
-            });
-          }
+          const guestSessionId = getOrCreateGuestSessionId();
+          fetch("/api/guest/adopt", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ guestSessionId }),
+          }).then((response) => {
+            if (response.ok) clearGuestSessionId();
+          });
         }
       });
     }
@@ -89,7 +88,7 @@ function ChatContent() {
         if (data.success) setProfile(data.data);
       });
 
-    const storedCount = localStorage.getItem("korvo_search_count");
+    const storedCount = localStorage.getItem("jobreach_search_count");
     if (storedCount) {
       setSearchCount(parseInt(storedCount, 10));
     }
@@ -128,7 +127,7 @@ function ChatContent() {
   const incrementSearchCount = () => {
     const newCount = searchCount + 1;
     setSearchCount(newCount);
-    localStorage.setItem("korvo_search_count", newCount.toString());
+    localStorage.setItem("jobreach_search_count", newCount.toString());
   };
 
   const addMessage = useCallback(
@@ -238,8 +237,7 @@ function ChatContent() {
 
   const handleGoogleLogin = async () => {
     setIsLoggingIn(true);
-    const guestSessionId =
-      localStorage.getItem("korvo_guest_session") || "browser-session";
+    const guestSessionId = getOrCreateGuestSessionId();
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -264,9 +262,7 @@ function ChatContent() {
     setIsSearching(true);
     addMessage({ type: "thinking", content: null });
 
-    if (!user) {
-      localStorage.setItem("korvo_guest_session", "browser-session");
-    }
+    const guestSessionId = user ? undefined : getOrCreateGuestSessionId();
 
     try {
       const company = text.split("at ")[1] || text.split("for ")[1] || text;
@@ -278,7 +274,7 @@ function ChatContent() {
         body: JSON.stringify({
           company: company.trim(),
           role: role.trim(),
-          guestSessionId: "browser-session",
+          guestSessionId,
         }),
       });
 

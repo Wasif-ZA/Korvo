@@ -311,7 +311,7 @@ export function GmailConnectionSection({ isPro }: { isPro: boolean }) {
             Gmail Integration
           </p>
           <p className="text-sm text-text-muted">
-            Upgrade to Pro to send emails directly from Korvo via your Gmail
+            Upgrade to Pro to send emails directly from JobReach via your Gmail
             account.
           </p>
         </div>
@@ -336,7 +336,7 @@ export function GmailConnectionSection({ isPro }: { isPro: boolean }) {
               Gmail connection expired
             </p>
             <p className="text-sm text-text-muted">
-              Reconnect to continue sending emails directly from Korvo.
+              Reconnect to continue sending emails directly from JobReach.
             </p>
           </div>
           <Button
@@ -442,7 +442,7 @@ export function GmailConnectionSection({ isPro }: { isPro: boolean }) {
             Connect your Gmail
           </p>
           <p className="text-sm text-text-muted">
-            Send emails directly from Korvo using your own Gmail account.
+            Send emails directly from JobReach using your own Gmail account.
             We&apos;ll only request permission to send — never read your inbox.
           </p>
         </div>

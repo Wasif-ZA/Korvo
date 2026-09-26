@@ -12,7 +12,7 @@ export async function GET(_request: NextRequest): Promise<NextResponse> {
   if (isDemoMode()) {
     return NextResponse.json({
       connected: true,
-      gmailEmail: "demo@korvo.local",
+      gmailEmail: "demo@example.com",
       connectedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
       dailySent: 4,
       dailyLimit: 20,

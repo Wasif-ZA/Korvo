@@ -17,8 +17,30 @@ describe("guest storage utilities", () => {
 
   it("creates and persists a guest session id when missing", () => {
     const id = getOrCreateGuestSessionId();
-    expect(id).toBeTruthy();
+    expect(id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    );
     expect(getGuestSessionId()).toBe(id);
+    expect(localStorage.getItem("jobreach_guest_session")).toBe(id);
+  });
+
+  it("replaces the legacy shared guest session id with a UUID", () => {
+    localStorage.setItem("jobreach_guest_session", "browser-session");
+
+    const id = getOrCreateGuestSessionId();
+
+    expect(id).not.toBe("browser-session");
+    expect(id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    );
+    expect(localStorage.getItem("jobreach_guest_session")).toBe(id);
+  });
+
+  it("keeps an existing UUID", () => {
+    const existingId = "550e8400-e29b-41d4-a716-446655440000";
+    localStorage.setItem("jobreach_guest_session", existingId);
+
+    expect(getOrCreateGuestSessionId()).toBe(existingId);
   });
 
   it("increments guest search count", () => {

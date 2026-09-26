@@ -1,5 +1,5 @@
 {
-  "name": "korvo",
+  "name": "jobreach",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -27,7 +27,6 @@
     "queue:dev": "tsx src/workers/index.ts || tsx worker/index.ts",
     "dev:worker": "tsx watch worker/index.ts",
     "start:worker": "tsx worker/index.ts",
-    "predev": "npm run env:check:dev",
     "prebuild": "npm run env:check:build && prisma generate",
     "build:analyze": "ANALYZE=true next build"
   },

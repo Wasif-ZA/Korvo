@@ -36,7 +36,7 @@ export async function mockSupabaseGetUser() {
   await randomDelay();
   return {
     id: "demo-user-001",
-    email: "demo@korvo.local",
+    email: "demo@example.com",
     user_metadata: {
       name: "Demo User",
     },
@@ -264,7 +264,7 @@ export async function mockGmailSend(_message: unknown, _options?: unknown) {
   await randomDelay(200, 400);
   return {
     success: true,
-    messageId: `<demo-message-${Date.now()}@korvo.local>`,
+    messageId: `<demo-message-${Date.now()}@example.com>`,
   };
 }
 

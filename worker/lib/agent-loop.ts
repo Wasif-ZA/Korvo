@@ -6,7 +6,7 @@ import pRetry from "p-retry";
 export interface AgentLoopOptions {
   systemPrompt: string;
   userMessage: string;
-  tools: Anthropic.Tool[];
+  tools: Anthropic.ToolUnion[];
   executeTool: (
     name: string,
     input: Record<string, unknown>,
@@ -51,18 +51,26 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<string> {
       { retries: 3, minTimeout: 1000, factor: 2 }, // D-20: 3x retry with exponential backoff
     );
 
+    // Web search splits the answer into several text blocks around citations
+    const text = response.content
+      .map((b) => (b.type === "text" ? b.text : ""))
+      .join("");
+
     if (response.stop_reason === "end_turn") {
-      const textBlock = response.content.find((b) => b.type === "text");
-      return textBlock?.text ?? "";
+      return text;
     }
 
     if (response.stop_reason === "max_tokens") {
-      // Pitfall G: truncated response — return what we have
-      const textBlock = response.content.find((b) => b.type === "text");
-      if (textBlock?.text) return textBlock.text;
+      if (text) return text;
       throw new Error(
         "Agent response truncated by max_tokens with no text content",
       );
+    }
+
+    if (response.stop_reason === "pause_turn") {
+      messages.push({ role: "assistant", content: response.content });
+      steps++;
+      continue;
     }
 
     if (response.stop_reason === "tool_use") {

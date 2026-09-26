@@ -23,7 +23,7 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row justify-between items-start gap-10 mb-16">
           <div className="max-w-lg">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-text-primary mb-3 tracking-tight">
-              KORVO_
+              JOBREACH_
             </h2>
             <p className="text-text-secondary text-[14px] leading-relaxed font-mono opacity-80 uppercase tracking-wider">
               Precision engineering for job outreach. We find the decision
@@ -34,9 +34,9 @@ export function Footer() {
 
           <div className="flex flex-wrap gap-4 mt-2">
             {[
-              { label: "Book a Demo", href: "#" },
-              { label: "Documentation", href: "#" },
-              { label: "System Status", href: "#" },
+              { label: "Try it", href: "/" },
+              { label: "How it works", href: "/landing#how-it-works" },
+              { label: "Pricing", href: "/pricing" },
             ].map((btn) => (
               <a
                 key={btn.label}
@@ -54,68 +54,24 @@ export function Footer() {
         <div className="w-full h-px bg-border mb-12" />
 
         {/* Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 mb-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 mb-20">
           <div>
             <h3 className="text-text-primary font-mono uppercase tracking-[0.2em] text-[10px] mb-5 font-bold flex items-center gap-3">
               <span className="w-2 h-2 bg-accent" />
               PIPELINE
             </h3>
             <ul className="space-y-3">
-              {["Features", "Data Sources", "Architecture", "Pricing"].map(
-                (link) => (
-                  <li key={link}>
-                    <Link
-                      href="#"
-                      className="text-text-muted text-[13px] font-mono hover:text-accent transition-colors"
-                    >
-                      {link}
-                    </Link>
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-text-primary font-mono uppercase tracking-[0.2em] text-[10px] mb-5 font-bold flex items-center gap-3">
-              <span className="w-2 h-2 bg-border" />
-              USE_CASES
-            </h3>
-            <ul className="space-y-3">
               {[
-                "Software Engineers",
-                "Sales Professionals",
-                "Founders",
-                "Marketing",
+                { label: "Features", href: "/landing#capabilities" },
+                { label: "How it works", href: "/landing#how-it-works" },
+                { label: "Pricing", href: "/pricing" },
               ].map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <Link
-                    href="#"
+                    href={link.href}
                     className="text-text-muted text-[13px] font-mono hover:text-accent transition-colors"
                   >
-                    {link}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-text-primary font-mono uppercase tracking-[0.2em] text-[10px] mb-5 font-bold flex items-center gap-3">
-              <span className="w-2 h-2 bg-border" />
-              RESOURCES
-            </h3>
-            <ul className="space-y-3">
-              {[
-                "API Documentation",
-                "Outreach Templates",
-                "Changelog",
-                "Case Studies",
-              ].map((link) => (
-                <li key={link}>
-                  <Link
-                    href="#"
-                    className="text-text-muted text-[13px] font-mono hover:text-accent transition-colors"
-                  >
-                    {link}
+                    {link.label}
                   </Link>
                 </li>
               ))}
@@ -127,20 +83,6 @@ export function Footer() {
               SYSTEM
             </h3>
             <ul className="space-y-3">
-              {[
-                { label: "About Us", href: "#" },
-                { label: "Careers", href: "#" },
-                { label: "Contact Support", href: "#" },
-              ].map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-text-muted text-[13px] font-mono hover:text-accent transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
               <li>
                 <Link
                   href="/privacy"
@@ -167,7 +109,7 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 relative z-20">
           <p className="text-text-muted font-mono text-[10px] uppercase tracking-[0.2em]">
-            © 2026 KORVO SYSTEMS. All rights reserved.
+            © 2026 JOBREACH SYSTEMS. All rights reserved.
           </p>
 
           <div className="flex items-center gap-6 relative">
@@ -191,7 +133,7 @@ export function Footer() {
       {/* Giant Background Text */}
       <div className="absolute bottom-[-5%] left-0 right-0 overflow-hidden pointer-events-none flex justify-center z-0 opacity-[0.03] select-none">
         <span className="text-text-primary font-serif font-bold text-[16vw] leading-none whitespace-nowrap tracking-tighter">
-          KORVO
+          JOBREACH
         </span>
       </div>
     </footer>

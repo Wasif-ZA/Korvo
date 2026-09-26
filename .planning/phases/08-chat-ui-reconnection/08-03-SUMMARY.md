@@ -25,7 +25,7 @@ tech-stack:
   added: []
   patterns:
     - "Upgrade bridge: detect ?session_id= in useEffect, fire track('upgrade'), clean URL"
-    - "Guest adoption: localStorage korvo_guest_session, passed as guest_session param in OAuth redirectTo"
+    - "Guest adoption: localStorage jobreach_guest_session, passed as guest_session param in OAuth redirectTo"
     - "Fallback adoption: fetch POST /api/guest/adopt in user-detection useEffect after login"
     - "Stats grid: conditional render when stats.length > 0, keyed by label"
 
@@ -63,8 +63,8 @@ completed: 2026-04-04
 
 - `app/page.tsx`: Detects `?session_id=` after Stripe checkout and fires `track("upgrade", { plan: "pro", source: "stripe_checkout" })` then cleans the URL and refreshes the profile
 - `app/page.tsx`: `handleGoogleLogin` now includes `guest_session=<encoded>` in the OAuth `redirectTo` URL so server-side adoption works via the auth callback
-- `app/page.tsx`: After login, a fallback fetch to `POST /api/guest/adopt` claims any guest searches if server-side adoption was skipped; `korvo_guest_session` is cleared from localStorage afterward
-- `app/page.tsx`: Guest searches store `korvo_guest_session` in localStorage via `localStorage.setItem` in `handleSend`
+- `app/page.tsx`: After login, a fallback fetch to `POST /api/guest/adopt` claims any guest searches if server-side adoption was skipped; `jobreach_guest_session` is cleared from localStorage afterward
+- `app/page.tsx`: Guest searches store `jobreach_guest_session` in localStorage via `localStorage.setItem` in `handleSend`
 - `components/chat/Sidebar.tsx`: Usage now reads `data.data.searchesUsed` and `data.data.searchesLimit` (was broken reading `monthlySearchCount`)
 - `components/chat/Sidebar.tsx`: Fetches `GET /api/dashboard/stats` and renders a 2-column grid of up to 4 stat cards (Total Contacts, Emails Sent, Replies Received, Reply Rate)
 - `components/chat/ContactCard.tsx`: Bell/BellOff reminder toggle calls `PATCH /api/contacts/[id]/reminder` with `{ reminderActive }`, shows toast feedback, has local state
@@ -117,8 +117,8 @@ Each task was committed atomically:
 - FOUND: `app/page.tsx` contains `track("upgrade", { plan: "pro", source: "stripe_checkout" })` (line 102)
 - FOUND: `app/page.tsx` contains `guest_session=` in OAuth redirectTo (line 236)
 - FOUND: `app/page.tsx` contains fetch to `/api/guest/adopt` (line 65)
-- FOUND: `app/page.tsx` contains `localStorage.removeItem("korvo_guest_session")` (line 70)
-- FOUND: `app/page.tsx` contains `localStorage.setItem("korvo_guest_session"` (line 258)
+- FOUND: `app/page.tsx` contains `localStorage.removeItem("jobreach_guest_session")` (line 70)
+- FOUND: `app/page.tsx` contains `localStorage.setItem("jobreach_guest_session"` (line 258)
 - FOUND: `components/chat/Sidebar.tsx` contains `searchesUsed` (line 50)
 - FOUND: `components/chat/Sidebar.tsx` contains `/api/dashboard/stats` (line 57)
 - FOUND: `components/chat/ContactCard.tsx` contains `reminderActive` state (line 32)

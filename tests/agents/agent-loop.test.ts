@@ -254,3 +254,37 @@ describe("runAgentLoop", () => {
     expect(result).toBe("Found contacts via server tool");
   });
 });
+
+describe("runAgentLoop with server tools", () => {
+  it("continues after pause_turn and joins split text blocks", async () => {
+    const paused = [
+      {
+        type: "server_tool_use",
+        id: "srv_1",
+        name: "web_search",
+        input: { query: "Acme" },
+      },
+    ];
+    mockCreate
+      .mockResolvedValueOnce({ stop_reason: "pause_turn", content: paused })
+      .mockResolvedValueOnce({
+        stop_reason: "end_turn",
+        content: [
+          { type: "text", text: "I searched. " },
+          { type: "web_search_tool_result", tool_use_id: "srv_1", content: [] },
+          { type: "text", text: '{"contacts":[]}' },
+        ],
+      });
+
+    const result = await runAgentLoop(BASE_OPTIONS);
+
+    expect(result).toBe('I searched. {"contacts":[]}');
+    expect(mockCreate).toHaveBeenCalledTimes(2);
+    const secondCall = mockCreate.mock.calls[1][0];
+    expect(secondCall.messages.at(-1)).toEqual({
+      role: "assistant",
+      content: paused,
+    });
+    expect(BASE_OPTIONS.executeTool).not.toHaveBeenCalled();
+  });
+});

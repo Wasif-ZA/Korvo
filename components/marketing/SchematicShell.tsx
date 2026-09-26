@@ -32,7 +32,7 @@ export function SchematicShell({ children }: { children: React.ReactNode }) {
           ┌ ── ┐<br />│    │<br />└ ── ┘<br />STATUS: STABLE
         </div>
         <div className="absolute bottom-[20%] right-[15%] font-mono text-[10px] opacity-[0.03] -rotate-12">
-          · · · · ·<br />· · · · ·<br />· · · · ·<br />ID: KORVO_ENG_V1
+          · · · · ·<br />· · · · ·<br />· · · · ·<br />ID: JOBREACH_ENG_V1
         </div>
         <div className="absolute top-[40%] right-[8%] font-mono text-[10px] opacity-[0.02]">
           + + + + +<br />+ + + + +<br />+ + + + +

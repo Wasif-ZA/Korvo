@@ -16,7 +16,7 @@ const searchRequestSchema = z.object({
   company: z.string().min(1, "Company is required").max(200),
   role: z.string().min(1, "Role is required").max(200),
   location: z.string().max(200).optional(),
-  guestSessionId: z.string().min(1).max(200).optional(),
+  guestSessionId: z.string().uuid().optional(),
 });
 
 export async function POST(req: NextRequest) {

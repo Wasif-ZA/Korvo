@@ -62,12 +62,12 @@ type EventMap = {
 
 /**
  * Type-safe wrapper around posthog.capture.
- * No-ops in SSR environments (typeof window === "undefined").
+ * No-ops in SSR and when NEXT_PUBLIC_POSTHOG_KEY is unset (posthog is never initialised).
  */
 export function track<E extends TrackableEvent>(
   event: E,
   properties: EventMap[E],
 ): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
   posthog.capture(event, properties);
 }

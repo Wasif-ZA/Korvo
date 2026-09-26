@@ -15,7 +15,7 @@ const FREE_FEATURES = [
 const PRO_FEATURES = [
   "50 searches per month",
   "Unlimited email drafts",
-  "Send via Gmail from Korvo",
+  "Send via Gmail from JobReach",
   "Pipeline tracker",
   "Priority support",
   "More coming soon",

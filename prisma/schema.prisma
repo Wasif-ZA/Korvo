@@ -1,4 +1,4 @@
-// Prisma schema for Korvo
+// Prisma schema for JobReach
 // Dual-connection pattern: pooler (port 6543) for runtime, direct (port 5432) for migrations
 // See: .planning/phases/01-foundation/01-RESEARCH.md Pattern 1
 

@@ -108,11 +108,7 @@ export async function findContacts(
     rawOutput = await runAgentLoop({
       systemPrompt: CONTACT_FINDER_SYSTEM_PROMPT,
       userMessage,
-      // Server tool — type cast required as SDK types don't expose server tool variants
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      tools: [
-        { type: "web_search_20250305" as any, name: "web_search", max_uses: 5 },
-      ],
+      tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }],
       executeTool: async () => "", // Server tools are handled by the Claude API, not by us
       maxSteps: 5,
       maxTokens: 2048,

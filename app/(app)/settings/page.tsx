@@ -20,12 +20,15 @@ import {
   UnsubscribeFooterEditor,
 } from "./SettingsClient";
 import { AnalyticsOptOutSection } from "@/components/app/AnalyticsOptOutSection";
+import { isDemoMode } from "@/lib/demo/guards";
 
 export const metadata = {
-  title: "Settings — Korvo",
+  title: "Settings — JobReach",
 };
 
 export default async function SettingsPage() {
+  if (isDemoMode()) redirect("/?view=settings");
+
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },

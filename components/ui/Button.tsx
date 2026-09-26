@@ -12,6 +12,8 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-accent text-white hover:bg-accent-hover shadow-sm",
+        secondary:
+          "bg-surface-alt text-text-primary border border-border-card hover:border-text-muted",
         outline:
           "bg-transparent text-text-body border border-border hover:border-text-muted hover:bg-accent-bg",
         ghost:

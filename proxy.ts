@@ -3,11 +3,14 @@
 // Uses @supabase/ssr createServerClient directly (not lib/supabase/server) — proxy runs in edge context
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { isDemoMode } from "@/lib/demo/guards";
 
 // Protected page routes that require authentication
 const PROTECTED_ROUTES = ["/dashboard", "/settings", "/drafts"];
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  if (isDemoMode()) return NextResponse.next({ request });
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -15,6 +15,14 @@ vi.mock("posthog-js", () => ({
 describe("PostHog Event Tracking (MON-01)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", "test-key");
+  });
+
+  it("track is a no-op when no PostHog key is set", async () => {
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", "");
+    const { track } = await import("@/lib/analytics/track");
+    track("email_copied", { contact_id: "c1", company: "Acme" });
+    expect(posthog.capture).not.toHaveBeenCalled();
   });
 
   it("track module exports a track function", async () => {

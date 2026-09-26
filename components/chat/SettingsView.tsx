@@ -141,7 +141,7 @@ export function SettingsView() {
           ) : (
             <div className="space-y-3">
               <p className="text-[13px] text-text-muted">
-                Connect Gmail to send outreach emails directly from Korvo.
+                Connect Gmail to send outreach emails directly from JobReach.
               </p>
               {plan === "pro" ? (
                 <Button

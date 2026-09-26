@@ -16,7 +16,7 @@ const { mockCrawlUrl, mockFindFirst, mockUpsert, mockBreakerFire } = vi.hoisted(
 // Mock @mendable/firecrawl-js — must use a class (constructor-compatible)
 vi.mock("@mendable/firecrawl-js", () => ({
   default: class MockFirecrawlApp {
-    crawlUrl = mockCrawlUrl;
+    crawl = mockCrawlUrl;
   },
 }));
 
@@ -82,7 +82,7 @@ beforeEach(() => {
       throw new Error("Firecrawl not configured");
     }
     const client = new FirecrawlApp({ apiKey: process.env.FIRECRAWL_API_KEY });
-    const result = await client.crawlUrl(`https://${domain}`, {
+    const result = await client.crawl(`https://${domain}`, {
       limit: 10,
       includePaths: ["/about*", "/careers*", "/blog*", "/team*", "/jobs*"],
       excludePaths: ["/login*", "/signup*", "/privacy*", "/terms*"],
@@ -130,7 +130,7 @@ describe("getCompanyEnrichment", () => {
     const result = await getCompanyEnrichment("atlassian.com");
 
     expect(result).toEqual(SAMPLE_ENRICHMENT);
-    // Firecrawl crawlUrl should NOT have been called
+    // Firecrawl crawl should NOT have been called
     expect(mockCrawlUrl).not.toHaveBeenCalled();
     // Upsert should NOT have been called
     expect(mockUpsert).not.toHaveBeenCalled();

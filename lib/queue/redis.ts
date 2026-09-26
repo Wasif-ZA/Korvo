@@ -1,4 +1,5 @@
 import IORedis from "ioredis";
+import { isDemoMode } from "@/lib/demo/guards";
 
 export const queueConnection = new IORedis({
   host: process.env.REDIS_HOST ?? "localhost",
@@ -7,4 +8,5 @@ export const queueConnection = new IORedis({
   family: Number(process.env.REDIS_FAMILY ?? 4),
   maxRetriesPerRequest: 3,
   enableOfflineQueue: false,
+  lazyConnect: isDemoMode(),
 });

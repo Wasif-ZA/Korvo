@@ -1,4 +1,4 @@
-# Requirements: Korvo
+# Requirements: JobReach
 
 **Defined:** 2026-04-01
 **Core Value:** Enter a company name. Get 3 contacts with personalized cold emails ready to send. Land interviews.
@@ -90,7 +90,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Email Sending & Deliverability
 
 - [x] **SEND-01**: Free tier: copy-to-clipboard + mailto link
-- [x] **SEND-02**: Pro tier: Gmail API OAuth send directly from Korvo (separate OAuth flow from Supabase Google login, requires `gmail.send` scope)
+- [x] **SEND-02**: Pro tier: Gmail API OAuth send directly from JobReach (separate OAuth flow from Supabase Google login, requires `gmail.send` scope)
 - [x] **SEND-03**: Gmail refresh token stored encrypted at rest, handles 100-token-per-user limit with graceful "Reconnect Gmail" prompt
 - [x] **SEND-04**: Deliverability engine: warm-up ramp (5→10→20 emails/day), enforced in Redis counters inside BullMQ jobs
 - [x] **SEND-05**: Send interval jitter (randomized delays between sends)
@@ -150,7 +150,7 @@ Deferred to after V2. Tracked for future planning.
 
 ### Chrome Extension
 
-- **EXT-01**: Visit any company career page → see Korvo contacts + draft emails
+- **EXT-01**: Visit any company career page → see JobReach contacts + draft emails
 - **EXT-02**: One-click add to pipeline from extension
 - **EXT-03**: Requires Chrome Web Store review and approval
 

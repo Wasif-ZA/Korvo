@@ -126,7 +126,7 @@ describe("encryptToken / decryptToken", () => {
   it("getOAuth2Client returns an instance with correct redirect URI", async () => {
     process.env.GOOGLE_CLIENT_ID = "test-client-id";
     process.env.GOOGLE_CLIENT_SECRET = "test-client-secret";
-    process.env.NEXT_PUBLIC_SITE_URL = "https://app.korvo.com";
+    process.env.NEXT_PUBLIC_SITE_URL = "https://app.example.com";
 
     const { getOAuth2Client } = await import("../../lib/gmail/oauth-client");
     const client = getOAuth2Client();
@@ -134,7 +134,7 @@ describe("encryptToken / decryptToken", () => {
     expect(client).toBeDefined();
     // OAuth2Client from googleapis has redirectUri property
     expect((client as unknown as { redirectUri: string }).redirectUri).toBe(
-      "https://app.korvo.com/api/gmail/connect/callback",
+      "https://app.example.com/api/gmail/connect/callback",
     );
   }, 30000);
 });

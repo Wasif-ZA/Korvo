@@ -13,13 +13,18 @@ interface Contact {
 interface PipelineCardProps {
   contact: Contact;
   onClick?: () => void;
+  isOverlay?: boolean;
 }
 
-export function PipelineCard({ contact, onClick }: PipelineCardProps) {
+export function PipelineCard({
+  contact,
+  onClick,
+  isOverlay,
+}: PipelineCardProps) {
   return (
-    <Card 
+    <Card
       onClick={onClick}
-      className="p-4 bg-surface border-border-card hover:border-accent cursor-pointer transition-all duration-150 group"
+      className={`p-4 bg-surface border-border-card hover:border-accent cursor-pointer transition-all duration-150 group${isOverlay ? " shadow-lg" : ""}`}
     >
       <div className="flex justify-between items-start mb-2">
         <h4 className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors">
@@ -27,11 +32,9 @@ export function PipelineCard({ contact, onClick }: PipelineCardProps) {
         </h4>
         <ConfidenceBadge confidence={contact.confidence} showLabel={false} />
       </div>
-      
-      <p className="text-xs text-text-body mb-4 truncate">
-        {contact.company}
-      </p>
-      
+
+      <p className="text-xs text-text-body mb-4 truncate">{contact.company}</p>
+
       <div className="flex items-center justify-between text-[10px] font-mono font-bold text-text-muted uppercase tracking-wider">
         <span>{contact.lastActionAt}</span>
         <span className="opacity-0 group-hover:opacity-100 transition-opacity text-accent">

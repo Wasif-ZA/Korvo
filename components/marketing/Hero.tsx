@@ -47,7 +47,7 @@ export function Hero() {
           <Badge className="mb-8">
             <span className="flex items-center gap-2">
               <Sparkles className="w-3 h-3 text-accent" />
-              Outreach Engine v3.0
+              Outreach Engine
             </span>
           </Badge>
 
@@ -86,7 +86,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="mt-12 flex items-center gap-8 text-[11px] font-mono font-bold text-text-muted uppercase tracking-[0.2em] opacity-60">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[11px] font-mono font-bold text-text-muted uppercase tracking-[0.2em] opacity-60">
             <div className="flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-success" />
               Direct_Access

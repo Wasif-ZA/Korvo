@@ -9,19 +9,23 @@ const sharedRequired = [
   "NEXT_PUBLIC_SUPABASE_URL",
   "NEXT_PUBLIC_SUPABASE_ANON_KEY",
 ];
+const realModeRequired =
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true"
+    ? []
+    : ["PRISMA_ACCELERATE_URL"];
 
 const requiredByMode: Record<string, string[]> = {
-  dev: [...sharedRequired],
-  build: [...sharedRequired],
+  dev: [...sharedRequired, ...realModeRequired],
+  build: [...sharedRequired, ...realModeRequired],
   runtime: [
     ...sharedRequired,
+    ...realModeRequired,
     "SUPABASE_SERVICE_ROLE_KEY",
     "DATABASE_URL",
     "ANTHROPIC_API_KEY",
     "REDIS_URL",
     "STRIPE_SECRET_KEY",
     "STRIPE_WEBHOOK_SECRET",
-    "RESEND_API_KEY",
   ],
 };
 
@@ -37,7 +41,14 @@ const requiredEitherByMode: Record<string, string[][]> = {
 const optionalByMode: Record<string, string[]> = {
   dev: [],
   build: ["NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY"],
-  runtime: ["APOLLO_API_KEY", "HUNTER_API_KEY", "CRON_SECRET"],
+  runtime: [
+    "FIRECRAWL_API_KEY",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GMAIL_TOKEN_ENCRYPTION_KEY",
+    "SENTRY_DSN",
+    "NEXT_PUBLIC_POSTHOG_KEY",
+  ],
 };
 
 if (!requiredByMode[mode]) {

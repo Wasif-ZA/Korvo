@@ -11,7 +11,7 @@ progress:
   completed_plans: 38
 ---
 
-# Project State: Korvo
+# Project State: JobReach
 
 ## Conversational UX Rebuild (Complete)
 

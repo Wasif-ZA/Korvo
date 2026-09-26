@@ -9,6 +9,21 @@ vi.mock("@/worker/lib/redis", () => ({
 // Mock dotenv/config for worker/index.ts
 vi.mock("dotenv/config", () => ({}));
 
+// googleapis and @sentry/node take several seconds to import, which blew the 5s test timeout
+vi.mock("googleapis", () => ({ google: {} }));
+vi.mock("ioredis", () => ({
+  default: class {
+    on() {
+      return this;
+    }
+  },
+}));
+vi.mock("@sentry/node", () => ({
+  init: vi.fn(),
+  flush: vi.fn(),
+  captureException: vi.fn(),
+}));
+
 // Mock the orchestrator so workers don't need real dependencies
 vi.mock("@/worker/orchestrator/pipeline", () => ({
   runPipeline: vi.fn().mockResolvedValue(undefined),

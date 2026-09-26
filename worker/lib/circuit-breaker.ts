@@ -6,11 +6,11 @@ interface CircuitBreakerOptions {
   resetTimeout?: number;
 }
 
-export function createCircuitBreaker<T>(
-  fn: (...args: unknown[]) => Promise<T>,
+export function createCircuitBreaker<A extends unknown[], T>(
+  fn: (...args: A) => Promise<T>,
   name: string,
   options: CircuitBreakerOptions = {},
-): CircuitBreaker<unknown[], T> {
+): CircuitBreaker<A, T> {
   const cb = new CircuitBreaker(fn, {
     timeout: options.timeout ?? 10000,
     errorThresholdPercentage: options.errorThresholdPercentage ?? 50,

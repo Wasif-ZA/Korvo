@@ -3,6 +3,7 @@
 // Per D-02: Guest search data is adopted seamlessly on signup
 // Per Pitfall 5: guest_session passed via OAuth redirectTo URL to survive the redirect
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 
@@ -24,10 +25,11 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       const isNewUser = Math.abs(createdAt - lastSignIn) < 5000;
 
       // Adopt guest searches: update all anonymous rows with this session ID to the new user
-      if (guestSession) {
+      const parsedGuestSession = z.string().uuid().safeParse(guestSession);
+      if (parsedGuestSession.success) {
         await prisma.search.updateMany({
           where: {
-            sessionId: guestSession,
+            sessionId: parsedGuestSession.data,
             userId: null,
           },
           data: {

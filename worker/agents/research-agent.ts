@@ -51,18 +51,7 @@ export async function researchContacts(
         systemPrompt: RESEARCH_AGENT_SYSTEM_PROMPT,
         userMessage,
         tools: [
-          {
-            type: "web_search_20250305" as unknown as "custom",
-            name: "web_search",
-            description: "Search the web for information about the contact",
-            input_schema: {
-              type: "object" as const,
-              properties: {
-                query: { type: "string", description: "Search query" },
-              },
-              required: ["query"],
-            },
-          },
+          { type: "web_search_20250305", name: "web_search", max_uses: 3 },
         ],
         executeTool: async () => "",
         maxSteps: 3,

@@ -14,7 +14,7 @@ export function FinalCTA() {
     >
       {/* Decorative Text background */}
       <div className="absolute inset-0 opacity-10 font-mono text-[8px] leading-tight select-none pointer-events-none p-4 break-all overflow-hidden uppercase tracking-widest">
-        {Array(20).fill("KORVO_PIPELINE_INITIATED_NODE_STABLE_").join(" ")}
+        {Array(20).fill("JOBREACH_PIPELINE_INITIATED_NODE_STABLE_").join(" ")}
       </div>
 
       <div className="max-w-[1200px] mx-auto px-6 relative z-10">

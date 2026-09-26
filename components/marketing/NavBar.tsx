@@ -13,9 +13,9 @@ export function NavBar() {
             className="text-xl font-bold font-mono tracking-tighter flex items-center gap-2 group"
           >
             <span className="bg-accent text-white px-1.5 py-0.5 rounded-sm text-sm">
-              K
+              J
             </span>
-            <span className="tracking-[0.2em]">KORVO</span>
+            <span className="tracking-[0.2em]">JOBREACH</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

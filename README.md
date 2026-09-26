@@ -1,4 +1,4 @@
-# Korvo
+# JobReach
 
 **AI-powered cold outreach for job seekers.** Type a company and target role, get three researched contacts with guessed emails, response-probability scores, and ready-to-send personalised cold emails — all from a single pipeline of four specialised Claude agents.
 
@@ -23,7 +23,7 @@
 
 ```bash
 git clone <this-repo>
-cd korvo
+cd <repo-folder>
 npm install
 npm run demo
 ```
@@ -68,7 +68,7 @@ Any other company name falls back to the Linear seed so the flow still completes
 4. Click **Draft Email** on any contact → slide-in panel with subject/body — you can edit, regenerate (demo returns a freshly-styled mock), copy, or "send" (toast confirms, no real send)
 5. Sidebar shows fake search history, usage (`3/50 searches, Pro plan`), and dashboard stats
 6. **Pipeline** tab lets you drag contacts between stages (`identified → contacted → responded → interviewing`)
-7. **Settings** tab shows a fake connected Gmail account (`demo@korvo.local`, 2/20 sent today)
+7. **Settings** tab shows a fake connected Gmail account (`demo@example.com`, 4/20 sent today)
 8. **Pricing** tab — Stripe checkout is wired up but blocked in demo mode
 
 **Things that intentionally won't work in demo mode:** real Google OAuth login (there's no Supabase to auth against), Stripe checkout redirect, real Gmail send. They'll either toast a success or silently no-op, which keeps the flow clickable.
@@ -91,7 +91,7 @@ User search (company + role)
      ▼             ▼
 ┌──────────┐  ┌─────────────┐
 │ Email    │  │ Research    │  run in parallel
-│ Guesser  │  │ Agent       │  (BullMQ FlowProducer)
+│ Guesser  │  │ Agent       │  (Promise.all)
 │ (Haiku)  │  │ (Haiku)     │
 └────┬─────┘  └──────┬──────┘
      └──────┬────────┘
@@ -103,26 +103,26 @@ User search (company + role)
             ▼
     ┌───────────────┐
     │ Email Drafter │   tone-aware personalised drafts
-    │ (Sonnet)      │
+    │ (Haiku)       │
     └───────┬───────┘
             ▼
-        Supabase
+        Supabase (Postgres via Prisma)
 ```
 
 ### AI cost model
 
-| Agent          | Model          | Why                                   |
-| -------------- | -------------- | ------------------------------------- |
-| Contact Finder | Haiku 4.5      | High-volume, structured output        |
-| Email Guesser  | Haiku 4.5      | Pattern-matching, very short prompts  |
-| Research Agent | Haiku 4.5      | Summarising public-web snippets       |
-| Email Drafter  | **Sonnet 4.6** | The only place quality really matters |
+| Agent          | Model     | Why                                    |
+| -------------- | --------- | -------------------------------------- |
+| Contact Finder | Haiku 4.5 | High-volume, structured output         |
+| Email Guesser  | Haiku 4.5 | Pattern-matching, very short prompts   |
+| Research Agent | Haiku 4.5 | Summarising public-web snippets        |
+| Email Drafter  | Haiku 4.5 | Short, tone-banded drafts from context |
 
-Estimated cost per search: ~$0.05–0.10. Prompt caching reuses research context across the drafter stage.
+All four agents call `claude-haiku-4-5-20251001` (set in `shared/models.ts`). Sonnet is reserved for the planned coffee-chat prep briefs, which are not built yet. Each agent marks its system prompt with `cache_control`, so repeat calls reuse the cached prompt. Contact Finder, Email Guesser and Research Agent use Claude's server-side web search tool (`web_search_20250305`).
 
 ### Orchestration
 
-BullMQ `FlowProducer` with a parent/child/grandchild DAG: Contact Finder is the parent, Email Guesser + Research Agent run as children in parallel, Email Drafter waits for both, then persists. Redis-backed on Railway; jobs retry 3× with exponential backoff.
+One BullMQ job per search (`worker/orchestrator/pipeline.ts`): Contact Finder runs first, Email Guesser and Research Agent run in parallel with `Promise.all`, scoring runs, then Email Drafter, and each stage broadcasts progress over Supabase Realtime. Redis-backed on Railway; jobs retry 3× with exponential backoff.
 
 ---
 
@@ -133,7 +133,7 @@ BullMQ `FlowProducer` with a parent/child/grandchild DAG: Contact Finder is the 
 | Framework     | **Next.js 16** (App Router, Turbopack)           | Uses the new `proxy.ts` over `middleware.ts`, React 19.2, `"use cache"` opt-in caching     |
 | UI            | **React 19.2** + TailwindCSS 4 + framer-motion   | Motion for message streaming, dnd-kit for the Kanban                                       |
 | AI            | **@anthropic-ai/sdk** (direct)                   | Deliberately _not_ `claude-agent-sdk` — I need fine control over the per-user rate budgets |
-| Queue         | **BullMQ 5** + ioredis                           | FlowProducer DAG, Bull Board for ops                                                       |
+| Queue         | **BullMQ 5** + ioredis                           | One pipeline job per search, a separate Gmail send queue                                   |
 | DB + Auth     | **Supabase** (Postgres + RLS + Auth)             | JWT IS the RLS enforcer                                                                    |
 | Payments      | **Stripe** (Checkout Sessions + Customer Portal) | Webhook-driven subscription lifecycle                                                      |
 | Email send    | **Gmail API** (user's own OAuth)                 | Pro-tier feature: users send from their own inbox                                          |
@@ -147,18 +147,19 @@ Full stack rationale (and what was _not_ picked, with reasons) is in [CLAUDE.md]
 ## Repo tour
 
 ```
-korvo/
+jobreach/
 ├── app/
 │   ├── api/
 │   │   ├── search/              POST enqueues pipeline, GET polls for results
-│   │   ├── contacts/            list + stage-move (drag/drop target)
+│   │   ├── contacts/[id]/       stage-move (drag/drop target) + follow-up reminder
+│   │   ├── pipeline/            contacts for the Kanban view
 │   │   ├── drafts/[id]/         edit + regenerate (calls Claude Haiku)
 │   │   ├── gmail/               OAuth connect, status, send, disconnect
 │   │   ├── stripe/              checkout, portal, webhooks
 │   │   └── ...
 │   └── page.tsx                 main chat-style UI
 ├── worker/
-│   ├── orchestrator/pipeline.ts FlowProducer wiring
+│   ├── orchestrator/pipeline.ts runs the agents in order for one job
 │   ├── agents/                  the 4 Claude agents
 │   └── scoring/                 response-probability scorer
 ├── lib/
@@ -179,12 +180,12 @@ korvo/
 
 | I built                                                                                            | Used existing |
 | -------------------------------------------------------------------------------------------------- | ------------- |
-| 4-agent pipeline (prompt design, tool schemas, retry/backoff)                                      | Anthropic SDK |
-| BullMQ FlowProducer DAG with progress streaming                                                    | BullMQ        |
+| 4-agent pipeline (prompt design, tool loop, retry/backoff)                                         | Anthropic SDK |
+| BullMQ pipeline job with progress streaming                                                        | BullMQ        |
 | Supabase RLS schema + soft-delete trail + guest-session adoption                                   | Supabase Auth |
 | Email-pattern confidence scorer + response-probability model                                       | —             |
 | Gmail send-quota state machine (warm-up ramp 5 → 10 → 20/day, jitter, bounce-rate circuit breaker) | googleapis    |
-| Stripe webhook handler with signature verification + idempotency                                   | stripe-node   |
+| Stripe webhook handler with signature verification                                                 | stripe-node   |
 | Demo-mode layer (guards, seed, synthesized fallbacks)                                              | —             |
 
 ---
@@ -196,11 +197,12 @@ The demo covers the UX. For the real product, follow [docs/SETUP.md](docs/SETUP.
 1. Create a free Supabase project → copy DB URLs + anon/service keys
 2. Create Anthropic API key
 3. Stand up Redis (Railway free tier template)
-4. `cp .env.example .env.local`, fill in real values
+4. `cp .env.example .env.local`, fill in real values, and set `NEXT_PUBLIC_DEMO_MODE=false`
 5. `npm run db:push` (applies Prisma schema + RLS)
-6. `npm run dev` (web) + `npm run dev:worker` (BullMQ worker) in two terminals
+6. Give the Prisma 7 runtime client a connection: set `PRISMA_ACCELERATE_URL`, or add the `@prisma/adapter-pg` driver adapter (see [docs/SETUP.md](docs/SETUP.md#prisma-7-runtime-client)). Until then, real-mode routes that touch the database return an error.
+7. `npm run dev` (web) + `npm run dev:worker` (BullMQ worker) in two terminals
 
-Stripe, Gmail OAuth, and PostHog/Sentry are optional for local dev.
+Stripe, Gmail OAuth, Firecrawl, and PostHog/Sentry are optional for local dev.
 
 ---
 
@@ -212,7 +214,7 @@ Stripe, Gmail OAuth, and PostHog/Sentry are optional for local dev.
 
 **3. Human-in-the-loop, always.** No auto-send. Every draft requires a click. This is a product/legal constraint, not a tech limitation — and it's why the UI is optimised around _reviewing_ drafts fast, not firing them off.
 
-**4. Haiku everywhere except drafting.** 3 of the 4 agents run on Haiku 4.5. Only the final drafting pass uses Sonnet 4.6, because that's the one place a user actually _reads_ the output. This is what keeps per-search cost around $0.05–0.10.
+**4. Haiku for every agent.** All 4 agents run on Haiku 4.5. The drafts are four sentences built from context the earlier agents already gathered, so a larger model buys little. Sonnet is kept for the planned prep briefs, where depth matters.
 
 **5. Next.js 16 + `proxy.ts`.** Moved from the deprecated `middleware.ts` pattern for auth guards. The rewrite surface is smaller and plays better with Turbopack.
 

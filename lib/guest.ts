@@ -4,21 +4,23 @@
 // Per D-04: localStorage approach chosen for simplicity and OAuth redirect survival
 
 export const GUEST_SEARCH_LIMIT = 3
+const GUEST_SESSION_STORAGE_KEY = 'jobreach_guest_session'
+const LEGACY_SHARED_SESSION_ID = 'browser-session'
 
 // Client-side only — returns null on server
 export function getGuestSessionId(): string | null {
   if (typeof window === 'undefined') return null
-  return localStorage.getItem('guestSessionId')
+  return localStorage.getItem(GUEST_SESSION_STORAGE_KEY)
 }
 
 export function setGuestSessionId(id: string): void {
   if (typeof window === 'undefined') return
-  localStorage.setItem('guestSessionId', id)
+  localStorage.setItem(GUEST_SESSION_STORAGE_KEY, id)
 }
 
 export function getOrCreateGuestSessionId(): string {
   let id = getGuestSessionId()
-  if (!id) {
+  if (!id || id === LEGACY_SHARED_SESSION_ID) {
     id = crypto.randomUUID()
     setGuestSessionId(id)
   }
@@ -27,7 +29,7 @@ export function getOrCreateGuestSessionId(): string {
 
 export function clearGuestSessionId(): void {
   if (typeof window === 'undefined') return
-  localStorage.removeItem('guestSessionId')
+  localStorage.removeItem(GUEST_SESSION_STORAGE_KEY)
 }
 
 // Track guest search count in localStorage
