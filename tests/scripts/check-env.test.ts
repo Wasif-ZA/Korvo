@@ -37,6 +37,8 @@ describe("scripts/check-env", () => {
     const result = runBuildCheck(true);
 
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("All required environment variables are set");
+    expect(result.stdout).toContain(
+      "All required environment variables are set",
+    );
   });
 });

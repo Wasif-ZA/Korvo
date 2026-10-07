@@ -10,9 +10,7 @@ const sharedRequired = [
   "NEXT_PUBLIC_SUPABASE_ANON_KEY",
 ];
 const realModeRequired =
-  process.env.NEXT_PUBLIC_DEMO_MODE === "true"
-    ? []
-    : ["PRISMA_ACCELERATE_URL"];
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true" ? [] : ["PRISMA_ACCELERATE_URL"];
 
 const requiredByMode: Record<string, string[]> = {
   dev: [...sharedRequired, ...realModeRequired],

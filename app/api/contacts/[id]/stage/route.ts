@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isDemoMode } from "@/lib/demo/guards";
+import { DEMO_CONTACTS } from "@/lib/demo/seed";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 
@@ -22,12 +23,26 @@ export async function PATCH(
   const { id } = await params;
 
   if (isDemoMode()) {
-    const body = (await request.json().catch(() => ({}))) as {
-      stage?: string;
-    };
+    const parsed = stageSchema.safeParse(
+      await request.json().catch(() => ({})),
+    );
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, error: "Invalid stage" },
+        { status: 400 },
+      );
+    }
+    const contact = DEMO_CONTACTS.find((c) => c.id === id);
+    if (!contact) {
+      return NextResponse.json(
+        { success: false, error: "Not found" },
+        { status: 404 },
+      );
+    }
+    contact.pipelineStage = parsed.data.stage;
     return NextResponse.json({
       success: true,
-      data: { id, stage: body.stage ?? "identified" },
+      data: { id, stage: parsed.data.stage },
     });
   }
 

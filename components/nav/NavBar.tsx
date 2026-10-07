@@ -165,7 +165,7 @@ export function NavBar() {
                   "bg-teal-600 text-white hover:bg-teal-700",
                   "transition-colors duration-150 ease-in-out",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2",
-                  "active:scale-[0.97]"
+                  "active:scale-[0.97]",
                 )}
               >
                 Get started
@@ -182,7 +182,11 @@ export function NavBar() {
           className="md:hidden p-2 rounded-lg text-[#1C1C1A] hover:bg-[#F4F3F0] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
           onClick={() => setMobileOpen((prev) => !prev)}
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
         </button>
       </div>
 
@@ -235,7 +239,7 @@ export function NavBar() {
                     "bg-teal-600 text-white hover:bg-teal-700",
                     "transition-colors duration-150 ease-in-out",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2",
-                    "active:scale-[0.97]"
+                    "active:scale-[0.97]",
                   )}
                 >
                   Get started

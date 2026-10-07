@@ -68,6 +68,7 @@ export function track<E extends TrackableEvent>(
   event: E,
   properties: EventMap[E],
 ): void {
-  if (typeof window === "undefined" || !process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
+  if (typeof window === "undefined" || !process.env.NEXT_PUBLIC_POSTHOG_KEY)
+    return;
   posthog.capture(event, properties);
 }
