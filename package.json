@@ -58,7 +58,7 @@
     "googleapis": "^171.4.0",
     "ioredis": "^5.10.1",
     "lucide-react": "^1.7.0",
-    "next": "16.2.2",
+    "next": "16.2.10",
     "opossum": "^9.0.0",
     "p-retry": "^8.0.0",
     "posthog-js": "^1.364.7",
@@ -74,7 +74,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.1.0",
     "@commitlint/config-conventional": "^20.0.0",
-    "@next/bundle-analyzer": "^16.2.2",
+    "@next/bundle-analyzer": "^16.2.10",
     "@playwright/test": "^1.55.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",
