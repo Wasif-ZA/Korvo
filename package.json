@@ -89,7 +89,7 @@
     "husky": "^9.1.7",
     "jsdom": "^29.0.1",
     "lint-staged": "^16.2.4",
-    "prettier": "^3.8.1",
+    "prettier": "^3.9.5",
     "prisma": "^7.6.0",
     "tailwindcss": "^4",
     "tsx": "^4.20.6",
