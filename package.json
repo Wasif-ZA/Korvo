@@ -57,7 +57,7 @@
     "framer-motion": "^12.38.0",
     "googleapis": "^171.4.0",
     "ioredis": "^5.10.1",
-    "lucide-react": "^1.7.0",
+    "lucide-react": "^1.24.0",
     "next": "16.2.2",
     "opossum": "^9.0.0",
     "p-retry": "^8.0.0",
